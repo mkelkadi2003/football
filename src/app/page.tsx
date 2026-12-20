@@ -1,6 +1,7 @@
 "use client";
 
 import { ar } from "@/lib/ar";
+import { appFetch } from "@/lib/app-fetch";
 import { ExerciseDemo } from "./movement-coach";
 import React, { useState, useEffect } from "react";
 import { 
@@ -68,7 +69,7 @@ export default function FootballDNADashboard() {
 
   const fetchAssessment = async () => {
     try {
-      const res = await fetch(`/api/assessment?userId=${userId}`);
+      const res = await appFetch(`/api/assessment?userId=${userId}`);
       const data = await res.json();
       if (!data.success) setMessage("Error loading assessment: " + (data.error || "Please try again."));
       if (data.success && data.data) {
@@ -81,7 +82,7 @@ export default function FootballDNADashboard() {
 
   const fetchProgram = async () => {
     try {
-      const res = await fetch(`/api/program?userId=${userId}`);
+      const res = await appFetch(`/api/program?userId=${userId}`);
       const data = await res.json();
       if (data.success && data.data) {
         setProgram(data.data);
@@ -96,7 +97,7 @@ export default function FootballDNADashboard() {
     setLoading(true);
     setMessage('');
     try {
-      const res = await fetch('/api/assessment', {
+      const res = await appFetch('/api/assessment', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...assessment, userId })
@@ -118,7 +119,7 @@ export default function FootballDNADashboard() {
   const handleGenerateProgram = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/program', {
+      const res = await appFetch('/api/program', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId })
@@ -142,7 +143,7 @@ export default function FootballDNADashboard() {
     if (!program) return;
     setLoading(true);
     try {
-      const res = await fetch('/api/session', {
+      const res = await appFetch('/api/session', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -7,6 +7,7 @@ export interface IAssessment extends Document {
   preferredFoot: 'Right' | 'Left' | 'Both';
   experienceLevel: 'Beginner' | 'Amateur' | 'Semi-Pro' | 'Professional';
   trainingAvailability: number; // days per week
+  teamDays?: number[];
   equipment: string[];
   space: string[];
   location: string;
@@ -33,6 +34,7 @@ const AssessmentSchema: Schema = new Schema({
   preferredFoot: { type: String, enum: ['Right', 'Left', 'Both'], required: true },
   experienceLevel: { type: String, enum: ['Beginner', 'Amateur', 'Semi-Pro', 'Professional'], required: true },
   trainingAvailability: { type: Number, required: true },
+  teamDays: [{ type: Number }],
   equipment: [{ type: String }],
   space: [{ type: String }],
   location: { type: String, required: true },

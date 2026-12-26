@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
-import TrainingProgram from '@/models/TrainingProgram';
+import TrainingProgram, { type ITrainingSession } from '@/models/TrainingProgram';
 
 export async function PATCH(request: Request) {
   try {
@@ -13,7 +13,7 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ success: false, error: 'Program not found' }, { status: 404 });
     }
 
-    const session = program.sessions.find((s: any) => s.dayNumber === dayNumber);
+    const session = (program.sessions as ITrainingSession[]).find(s => s.dayNumber === dayNumber);
     if (!session) {
       return NextResponse.json({ success: false, error: 'Session not found' }, { status: 404 });
     }
@@ -21,11 +21,10 @@ export async function PATCH(request: Request) {
     session.completed = feedback.completed;
     session.feedback = feedback;
 
-    // Dynamic Adaptation: if user reported 'difficult' or 'easy', we can log or adjust future session hints if needed
     await program.save();
 
     return NextResponse.json({ success: true, data: program });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+  } catch (error) {
+    return NextResponse.json({ success: false, error: error instanceof Error ? error.message : 'Unable to save session.' }, { status: 400 });
   }
 }

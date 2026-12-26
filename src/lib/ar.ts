@@ -181,6 +181,9 @@ const labels: Record<string, string> = {
   "Game vision": "رؤية الملعب",
   "Athletic endurance": "التحمل البدني",
   "Football": "كرة قدم",
+  "Partner": "زميل",
+  "Pitch": "مساحة ملعب",
+  "Goal": "هدف",
   "Cones": "أقماع",
   "Wall or Rebounder": "حائط أو مرتد الكرة",
   "Bodyweight": "وزن الجسم"

@@ -10,8 +10,8 @@ export async function GET(request: Request) {
 
     const assessment = await Assessment.findOne({ userId }).sort({ createdAt: -1 });
     return NextResponse.json({ success: true, data: assessment });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+  } catch (error) {
+    return NextResponse.json({ success: false, error: error instanceof Error ? error.message : 'Unable to load assessment.' }, { status: 400 });
   }
 }
 
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     );
 
     return NextResponse.json({ success: true, data: assessment });
-  } catch (error: any) {
-    return NextResponse.json({ success: false, error: error.message }, { status: 400 });
+  } catch (error) {
+    return NextResponse.json({ success: false, error: error instanceof Error ? error.message : 'Unable to save assessment.' }, { status: 400 });
   }
 }

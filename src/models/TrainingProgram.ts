@@ -1,6 +1,11 @@
 import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IExercise {
+  key?: string;
+  animation?: string;
+  done?: boolean;
+  source?: string;
+  tags?: string[];
   title: string;
   category: 'warm-up' | 'technical' | 'position-specific' | 'physical' | 'tactical' | 'cool-down';
   description: string;
@@ -16,6 +21,8 @@ export interface IExercise {
 }
 
 export interface ITrainingSession {
+  weekday?: number;
+  theme?: string;
   dayNumber: number;
   dayName: string;
   focus: string;
@@ -31,6 +38,7 @@ export interface ITrainingSession {
 }
 
 export interface ITrainingProgram extends Document {
+  teamDays?: number[];
   userId: string;
   title: string;
   description: string;
@@ -45,6 +53,11 @@ export interface ITrainingProgram extends Document {
 }
 
 const ExerciseSchema = new Schema({
+  key: { type: String },
+  animation: { type: String },
+  done: { type: Boolean, default: false },
+  source: { type: String },
+  tags: [{ type: String }],
   title: { type: String, required: true },
   category: { type: String, enum: ['warm-up', 'technical', 'position-specific', 'physical', 'tactical', 'cool-down'], required: true },
   description: { type: String, required: true },
@@ -60,6 +73,8 @@ const ExerciseSchema = new Schema({
 });
 
 const TrainingSessionSchema = new Schema({
+  weekday: { type: Number },
+  theme: { type: String },
   dayNumber: { type: Number, required: true },
   dayName: { type: String, required: true },
   focus: { type: String, required: true },
@@ -75,6 +90,7 @@ const TrainingSessionSchema = new Schema({
 });
 
 const TrainingProgramSchema = new Schema({
+  teamDays: [{ type: Number }],
   userId: { type: String, required: true, index: true },
   title: { type: String, required: true },
   description: { type: String, required: true },
